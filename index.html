@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Janga Neeharika — neeharika.log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0f1115;
+    --surface: #171a21;
+    --surface-2: #1e222b;
+    --line: #2a2f3a;
+    --text: #e8e6e1;
+    --muted: #8b8f98;
+    --accent: #5ec8b8;
+    --accent-dim: #3d8a80;
+    --ok: #6fcf97;
+    --warn: #e0b04a;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent); color:#0f1115;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(15,17,21,0.88); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:56px;}
+  .logo{font-family:var(--mono); font-size:14px; font-weight:600; color:var(--text);}
+  .logo span{color:var(--accent);}
+  .navlinks{display:flex; gap:22px; font-family:var(--mono); font-size:13px;}
+  .navlinks a{color:var(--muted); transition:color .15s;}
+  .navlinks a:hover{color:var(--accent);}
+  .navlinks a::before{content:"$ "; color:var(--accent-dim);}
+
+  /* HERO */
+  header.hero{padding:150px 0 90px; border-bottom:1px solid var(--line);}
+  .term{
+    background:var(--surface); border:1px solid var(--line); border-radius:8px;
+    padding:22px 26px; font-family:var(--mono); font-size:13px; color:var(--muted);
+    max-width:640px; margin-bottom:36px;
+  }
+  .term .dot-row{display:flex; gap:6px; margin-bottom:14px;}
+  .term .dot{width:10px; height:10px; border-radius:50%;}
+  .dot.r{background:#e0645a;} .dot.y{background:var(--warn);} .dot.g{background:var(--ok);}
+  .term-line{white-space:pre; overflow:hidden; border-right:2px solid var(--accent); width:0; animation: type 1.6s steps(40,end) forwards, blink .8s step-end infinite;}
+  .term-line.l2{animation-delay:1.6s, 0s;}
+  .term-line.l3{animation-delay:3s, 0s;}
+  @keyframes type{ to{ width: 100%; border-right-color:transparent; } }
+  @keyframes blink{ 50%{ border-color:transparent; } }
+
+  h1.name{font-family:var(--mono); font-size:44px; font-weight:700; letter-spacing:-0.5px; margin-bottom:8px;}
+  .role{font-size:18px; color:var(--muted); max-width:560px; margin-bottom:28px;}
+  .role strong{color:var(--accent); font-weight:600;}
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px;}
+  .btn{
+    font-family:var(--mono); font-size:13px; padding:11px 18px; border-radius:6px;
+    border:1px solid var(--line); transition:all .15s;
+  }
+  .btn.primary{background:var(--accent); color:#0f1115; border-color:var(--accent); font-weight:600;}
+  .btn.primary:hover{background:var(--accent-dim); border-color:var(--accent-dim);}
+  .btn.ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+  section{padding:70px 0; border-bottom:1px solid var(--line);}
+  .eyebrow{font-family:var(--mono); font-size:12px; color:var(--accent); letter-spacing:1px; margin-bottom:10px;}
+  .eyebrow::before{content:"// ";}
+  h2.sec-title{font-family:var(--mono); font-size:26px; font-weight:600; margin-bottom:36px;}
+
+  /* ABOUT / EDUCATION */
+  .about-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:40px;}
+  .about-grid p{color:var(--muted); margin-bottom:14px;}
+  .edu-card{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:18px 20px; margin-bottom:14px;}
+  .edu-card .school{font-weight:600; font-size:14.5px;}
+  .edu-card .meta{font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:4px;}
+
+  /* LOG ENTRIES (experience + projects) */
+  .log-entry{
+    position:relative; padding-left:28px; margin-bottom:38px;
+  }
+  .log-entry::before{
+    content:""; position:absolute; left:6px; top:6px; width:9px; height:9px; border-radius:50%;
+    background:var(--ok); box-shadow:0 0 0 3px rgba(111,207,151,0.15);
+  }
+  .log-entry::after{
+    content:""; position:absolute; left:10px; top:18px; bottom:-38px; width:1px; background:var(--line);
+  }
+  .log-entry:last-child::after{display:none;}
+  .log-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:6px;}
+  .log-hash{font-family:var(--mono); font-size:12px; color:var(--accent);}
+  .log-date{font-family:var(--mono); font-size:12px; color:var(--muted);}
+  .log-title{font-size:17px; font-weight:600;}
+  .log-org{font-size:13.5px; color:var(--muted); margin-bottom:10px;}
+  .log-entry ul{padding-left:18px; margin-bottom:12px; color:var(--text);}
+  .log-entry ul li{margin-bottom:5px; font-size:14.5px; color:#cfcdc7;}
+  .tags{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:10px;}
+  .tag{font-family:var(--mono); font-size:11px; padding:3px 9px; border-radius:20px; background:var(--surface-2); border:1px solid var(--line); color:var(--muted);}
+  .impact{font-size:13.5px; color:var(--accent); border-left:2px solid var(--accent-dim); padding-left:10px;}
+  .impact strong{color:var(--accent);}
+  .proj-links{display:flex; gap:14px; margin-top:10px; font-family:var(--mono); font-size:12px;}
+  .proj-links a{color:var(--muted); border-bottom:1px dashed var(--line);}
+  .proj-links a:hover{color:var(--accent); border-color:var(--accent);}
+
+  /* SKILLS */
+  .skill-groups{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
+  .skill-group h3{font-family:var(--mono); font-size:13px; color:var(--muted); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.5px;}
+  .skill-group .tags{gap:8px;}
+  .skill-group .tag{color:var(--text); background:var(--surface);}
+
+  /* CERTS + ACHIEVEMENTS */
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  .list-plain{list-style:none;}
+  .list-plain li{
+    font-size:14px; padding:10px 0; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; gap:12px; color:#cfcdc7;
+  }
+  .list-plain li:last-child{border-bottom:none;}
+  .list-plain a{color:var(--accent); font-family:var(--mono); font-size:12px; white-space:nowrap;}
+  .achieve-line{font-size:14px; color:#cfcdc7; padding:10px 0; border-bottom:1px solid var(--line); display:flex; gap:10px;}
+  .achieve-line:last-child{border-bottom:none;}
+  .achieve-line .stat{font-family:var(--mono); color:var(--warn); font-weight:600; white-space:nowrap;}
+
+  /* CONTACT / FOOTER */
+  footer{padding:70px 0 50px;}
+  .contact-box{
+    background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:36px;
+    text-align:center;
+  }
+  .contact-box h2{font-family:var(--mono); font-size:24px; margin-bottom:10px;}
+  .contact-box p{color:var(--muted); margin-bottom:26px; font-size:14.5px;}
+  .contact-links{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-bottom:26px;}
+  .status-line{font-family:var(--mono); font-size:12px; color:var(--ok); margin-top:20px;}
+  .status-line::before{content:"● "; }
+  .foot-note{text-align:center; font-family:var(--mono); font-size:11.5px; color:var(--muted); margin-top:40px;}
+
+  @media (max-width: 720px){
+    .about-grid, .skill-groups, .split{grid-template-columns:1fr;}
+    h1.name{font-size:32px;}
+    .navlinks{display:none;}
+    header.hero{padding:120px 0 60px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">neeharika<span>.log</span></div>
+    <div class="navlinks">
+      <a href="#about">about</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="term">
+      <div class="dot-row"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+      <div class="term-line l1">$ tail -f neeharika.log</div>
+      <div class="term-line l2">[INFO] loading profile: full-stack dev, django + AI</div>
+      <div class="term-line l3">[OK] status: open to placements</div>
+    </div>
+    <h1 class="name">Janga Neeharika</h1>
+    <p class="role">B.Tech CSE student building <strong>full-stack Django applications</strong> with real AI integration — from local LLM chatbots to automated reporting systems, deployed and running on AWS.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="Neeharika_Janga_Resume.pdf" download>↓ download resume</a>
+      <a class="btn ghost" href="https://github.com/JangaNeeharika" target="_blank" rel="noopener">github</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/janga-neeharika-7828622b4" target="_blank" rel="noopener">linkedin</a>
+      <a class="btn ghost" href="https://leetcode.com/u/neethujanga/" target="_blank" rel="noopener">leetcode</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">01 · about</div>
+    <h2 class="sec-title">Education & background</h2>
+    <div class="about-grid">
+      <div>
+        <p>I'm a Computer Science student at JNTU Anantapur, focused on full-stack web development with Django and practical AI integration using local LLMs (Ollama). I like building systems that actually get used — role-based dashboards, automated reports, and tools that save someone else time.</p>
+        <p>Alongside coursework, I practice DSA regularly and stay active in the developer community, including hackathons and workshops on agentic AI and knowledge graphs.</p>
+      </div>
+      <div>
+        <div class="edu-card">
+          <div class="school">JNTU Anantapur</div>
+          <div class="meta">B.Tech, Computer Science & Engineering</div>
+          <div class="meta">Sep 2023 – May 2027 · CGPA 8.42</div>
+        </div>
+        <div class="edu-card">
+          <div class="school">Narayana Junior College, Madanapalle</div>
+          <div class="meta">MPC · 931/1000</div>
+          <div class="meta">Jun 2021 – Apr 2023</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">02 · experience</div>
+    <h2 class="sec-title">Work history</h2>
+    <div class="log-entry">
+      <div class="log-head">
+        <span class="log-hash">#a1f9c2</span>
+        <span class="log-title">Software Developer Intern</span>
+        <span class="log-date">May 2026 – Jun 2026</span>
+      </div>
+      <div class="log-org">MakeInCollege Software Solutions Pvt Ltd · Hyderabad</div>
+      <ul>
+        <li>Built an AI-powered full-stack application using Ollama (LLM)</li>
+        <li>Integrated AI features and deployed the application on AWS Cloud</li>
+        <li>Gained hands-on experience in AWS cloud deployment and server management</li>
+      </ul>
+      <div class="tags"><span class="tag">Ollama</span><span class="tag">AWS</span><span class="tag">Deployment</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">03 · projects</div>
+    <h2 class="sec-title">git log --stat</h2>
+
+    <div class="log-entry">
+      <div class="log-head">
+        <span class="log-hash">#d94e01</span>
+        <span class="log-title">Daily Logs Tracker with AI</span>
+      </div>
+      <div class="log-org">Flagship project · deployed on AWS EC2</div>
+      <ul>
+        <li>Role-based Member and Mentor dashboards with full authentication</li>
+        <li>AI chatbot and AI-generated reports powered by a locally hosted Ollama LLM</li>
+        <li>Automated scrum reporting with hurdle detection and performance analytics</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Django</span><span class="tag">Ollama</span><span class="tag">Bootstrap</span>
+        <span class="tag">AWS EC2</span><span class="tag">Nginx</span><span class="tag">Gunicorn</span>
+      </div>
+      <div class="impact"><strong>Impact:</strong> automated report generation, improved mentor monitoring and team productivity, live in production on AWS.</div>
+    </div>
+
+    <div class="log-entry">
+      <div class="log-head">
+        <span class="log-hash">#7b21fa</span>
+        <span class="log-title">Orphanage Home Management System</span>
+      </div>
+      <div class="log-org">Full-stack web platform</div>
+      <ul>
+        <li>Donation management, service records, and an admin dashboard</li>
+        <li>Responsive UI with secure handling of sensitive data</li>
+      </ul>
+      <div class="tags"><span class="tag">Django</span><span class="tag">Express.js</span><span class="tag">MongoDB</span><span class="tag">JavaScript</span></div>
+      <div class="impact"><strong>Impact:</strong> digitized donation and service management, giving admins and donors a seamless experience.</div>
+    </div>
+
+    <div class="log-entry">
+      <div class="log-head">
+        <span class="log-hash">#3c8e5d</span>
+        <span class="log-title">Expense Tracking Web App</span>
+      </div>
+      <div class="log-org">Personal finance tool</div>
+      <ul>
+        <li>Interactive dashboard with real-time expense updates</li>
+        <li>Responsive interface for daily financial tracking</li>
+      </ul>
+      <div class="tags"><span class="tag">React.js</span><span class="tag">JavaScript</span><span class="tag">CSS</span></div>
+      <div class="impact"><strong>Impact:</strong> simplified everyday personal expense management with an intuitive UI.</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">04 · skills</div>
+    <h2 class="sec-title">Stack trace</h2>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="tags"><span class="tag">Python</span><span class="tag">C</span><span class="tag">Java (basics)</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Web development</h3>
+        <div class="tags"><span class="tag">Django</span><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">REST APIs</span><span class="tag">HTML/CSS/JS</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>AI & automation</h3>
+        <div class="tags"><span class="tag">Ollama</span><span class="tag">Prompt Engineering</span><span class="tag">n8n</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Databases</h3>
+        <div class="tags"><span class="tag">MySQL</span><span class="tag">Neo4j</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Tools</h3>
+        <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>CS fundamentals</h3>
+        <div class="tags"><span class="tag">DSA</span><span class="tag">OS</span><span class="tag">DBMS</span><span class="tag">OOP</span><span class="tag">Networks</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="eyebrow">05 · certifications & achievements</div>
+    <h2 class="sec-title">Verified & logged</h2>
+    <div class="split">
+      <div>
+        <h3 style="font-family:var(--mono); font-size:13px; color:var(--muted); margin-bottom:10px; text-transform:uppercase;">Certifications</h3>
+        <ul class="list-plain">
+          <li>Python Programming <span style="color:var(--muted); font-family:var(--mono); font-size:12px;">Simplilearn</span></li>
+          <li>Python Django <span style="color:var(--muted); font-family:var(--mono); font-size:12px;">Simplilearn</span></li>
+          <li>Full Stack Developer Course <span style="color:var(--muted); font-family:var(--mono); font-size:12px;">Simplilearn</span></li>
+          <li>Introduction to Prompt Engineering <span style="color:var(--muted); font-family:var(--mono); font-size:12px;">IBM · edX</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-family:var(--mono); font-size:13px; color:var(--muted); margin-bottom:10px; text-transform:uppercase;">Achievements</h3>
+        <div class="achieve-line"><span class="stat">130+</span> DSA problems solved on LeetCode</div>
+        <div class="achieve-line"><span class="stat">1301</span> CodeChef rating, progressing toward 2★</div>
+        <div class="achieve-line"><span class="stat">·</span> Participated in Aether Hackconquest, Thakur College of Engineering</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>$ contact --open</h2>
+      <p>Open to full-time roles and internships. Reach out any time.</p>
+      <div class="contact-links">
+        <a class="btn ghost" href="mailto:janganeeharika@gmail.com">janganeeharika@gmail.com</a>
+        <a class="btn ghost" href="tel:+917893153725">+91 78931 53725</a>
+        <a class="btn ghost" href="https://github.com/JangaNeeharika" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/janga-neeharika-7828622b4" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://leetcode.com/u/neethujanga/" target="_blank" rel="noopener">LeetCode</a>
+      </div>
+      <div class="status-line">status: 200 OK — available for placements</div>
+    </div>
+    <div class="foot-note">built by Janga Neeharika · last updated 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>
